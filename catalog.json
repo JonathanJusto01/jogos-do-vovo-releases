@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    {
+      "id": "super-mario-world",
+      "title": "Super Mario World",
+      "console": "snes",
+      "version": 1,
+      "entry": {
+        "name": "Super Mario World (U) [BR].smc",
+        "url": "https://1drv.ms/u/c/6f819658464c37e2/IQB8MRwt4tUoT5N1ugQWxMJDARPEDHCO1bpJchpcEQV7ftI?e=2CF0z2&download=1",
+        "bytes": 524800,
+        "sha256": "020b94187f4ff7f29670f8e894136d5ec326ec1430725616354da3233637c6c4"
+      }
+    }
+  ]
+}
