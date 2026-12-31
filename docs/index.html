@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar APK · Jogos do Vovô</title>
+<style>
+:root { color-scheme: dark; font: 18px/1.5 system-ui, sans-serif; background: #0b1019; color: #eff5ff; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+main { box-sizing: border-box; width: min(92vw, 43rem); padding: clamp(1.3rem, 4vw, 3rem);
+  border: 1px solid #35445b; border-radius: 1.25rem; background: #151f30; }
+h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4.3rem); line-height: 1.05; }
+h1 span { color: #c5f85a; }
+p { margin: .7rem 0 1.3rem; color: #c4d0e1; }
+a { color: #dce7f7; }
+#baixar { display: block; text-align: center; padding: .85em; border-radius: .65rem; font-size: 1.25rem;
+  font-weight: 750; text-decoration: none; background: #c5f85a; color: #1b2b08; }
+a:focus { outline: .2rem solid white; outline-offset: .3rem; }
+nav { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jogos do <span>Vovô</span></h1>
+  <p>Aplicativo para Android TV e TV Box</p>
+  <a id="baixar" href="https://github.com/JonathanJusto01/jogos-do-vovo-releases/releases/download/v0.2.3/jogos-do-vovo-6.apk">Baixar APK 0.2.3</a>
+  <nav><a href="https://github.com/JonathanJusto01/jogos-do-vovo-releases/releases">Ver outras versões</a></nav>
+</main>
+<script>
+(function () {
+  var download = document.getElementById('baixar');
+  var request = new XMLHttpRequest();
+  request.open('GET', 'https://api.github.com/repos/JonathanJusto01/jogos-do-vovo-releases/releases/latest');
+  request.timeout = 5000;
+  request.onload = function () {
+    if (request.status !== 200) return;
+    try {
+      var release = JSON.parse(request.responseText);
+      if (!/^v\d+\.\d+\.\d+$/.test(release.tag_name)) return;
+      for (var i = 0; i < release.assets.length; i++) {
+        var asset = release.assets[i];
+        if (!/^jogos-do-vovo-\d+\.apk$/.test(asset.name)) continue;
+        download.href = 'https://github.com/JonathanJusto01/jogos-do-vovo-releases/releases/download/' + release.tag_name + '/' + asset.name;
+        download.textContent = 'Baixar APK ' + release.tag_name.substring(1);
+        break;
+      }
+    } catch (ignored) {}
+  };
+  request.send();
+}());
+</script>
+</body>
+</html>
